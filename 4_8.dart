@@ -1,0 +1,65 @@
+import 'dart:io';
+
+void main() {
+  List<String> tasks = []; // List to store tasks
+  bool running = true;
+
+  while (running) {
+    print("\n--- To-Do App ---");
+    print("1. Add Task");
+    print("2. Remove Task");
+    print("3. View Tasks");
+    print("4. Exit");
+    stdout.write("Enter your choice: ");
+    String? choice = stdin.readLineSync();
+
+    switch (choice) {
+      case '1':
+        stdout.write("Enter task to add: ");
+        String? task = stdin.readLineSync();
+        if (task != null && task.isNotEmpty) {
+          tasks.add(task);
+          print("Task added!");
+        }
+        break;
+
+      case '2':
+        if (tasks.isEmpty) {
+          print("No tasks to remove!");
+        } else {
+          print("Tasks:");
+          for (int i = 0; i < tasks.length; i++) {
+            print("${i + 1}. ${tasks[i]}");
+          }
+          stdout.write("Enter task number to remove: ");
+          int? index = int.tryParse(stdin.readLineSync()!);
+          if (index != null && index > 0 && index <= tasks.length) {
+            print("Removed: ${tasks[index - 1]}");
+            tasks.removeAt(index - 1);
+          } else {
+            print("Invalid task number!");
+          }
+        }
+        break;
+
+      case '3':
+        if (tasks.isEmpty) {
+          print("No tasks found!");
+        } else {
+          print("Your Tasks:");
+          for (int i = 0; i < tasks.length; i++) {
+            print("${i + 1}. ${tasks[i]}");
+          }
+        }
+        break;
+
+      case '4':
+        running = false;
+        print("Exiting To-Do App...");
+        break;
+
+      default:
+        print("Invalid choice! Please enter 1-4.");
+    }
+  }
+}
